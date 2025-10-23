@@ -2,7 +2,7 @@
 session_start();
 
 //Jika member sudah login, tidak boleh kembali ke halaman login ,kecuali logout
-if(isset($_SESSION["signIn"]) ) {
+if(isset($_SESSION["signIn"]) && isset($_SESSION["member"]["nama"]) ) {
   header("Location: ../../DashboardMember/dashboardMember.php");
   exit;
 }
@@ -83,7 +83,7 @@ if(isset($_POST["signIn"]) ) {
 </form>
 </div>
 <?php if(isset($error)) : ?>
-      <div class="alert alert-danger mt-2" role="alert">Nama / Nisn / Password tidak sesuai !
+      <div class="alert alert-danger mt-2" role="alert">Nama / NIM / Password tidak sesuai !
       </div>
     <?php endif; ?>
 </div>

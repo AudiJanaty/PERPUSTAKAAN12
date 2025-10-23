@@ -7,12 +7,25 @@ if(!isset($_SESSION["signIn"]) ) {
 }
 require "../../config/config.php";
 $akunMember = $_SESSION["member"]["nisn"];
-$dataPengembalian = queryReadData("SELECT pengembalian.id_pengembalian, pengembalian.id_buku, buku.judul, buku.kategori, pengembalian.nisn, member.nama, admin.nama_admin, pengembalian.buku_kembali, pengembalian.keterlambatan, pengembalian.denda
-FROM pengembalian
-INNER JOIN buku ON pengembalian.id_buku = buku.id_buku
-INNER JOIN member ON pengembalian.nisn = member.nisn
-INNER JOIN admin ON pengembalian.id_admin = admin.id
-WHERE pengembalian.nisn = $akunMember");
+$dataPengembalian = queryReadData("
+    SELECT 
+        pengembalian.id_pengembalian, 
+        pengembalian.id_buku, 
+        buku.judul, 
+        kategori_buku.nama_kategori, 
+        pengembalian.nisn, 
+        member.nama, 
+        admin.nama_admin, 
+        pengembalian.buku_kembali, 
+        pengembalian.keterlambatan, 
+        pengembalian.denda
+    FROM pengembalian
+    INNER JOIN buku ON pengembalian.id_buku = buku.id_buku
+    INNER JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
+    INNER JOIN member ON pengembalian.nisn = member.nisn
+    INNER JOIN admin ON pengembalian.id_admin = admin.id
+    WHERE pengembalian.nisn = '$akunMember'
+");
 
 if(isset($_POST["search"]) ) {
   $dataPengembalian = search($_POST["keyword"]);
@@ -70,7 +83,7 @@ if(isset($_POST["search"]) ) {
         <td><?= $item["id_pengembalian"]; ?></td>
         <td><?= $item["id_buku"]; ?></td>
         <td><?= $item["judul"]; ?></td>
-        <td><?= $item["kategori"]; ?></td>
+        <td><?= $item["nama_kategori"]; ?></td>
         <td><?= $item["nisn"]; ?></td>
         <td><?= $item["nama"]; ?></td>
         <td><?= $item["nama_admin"]; ?></td>
@@ -85,7 +98,7 @@ if(isset($_POST["search"]) ) {
     
     <footer class="fixed-bottom shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
   </footer>

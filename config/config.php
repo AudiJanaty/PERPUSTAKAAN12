@@ -1,8 +1,8 @@
 <?php
 $host = "127.0.0.1";
-$username = "";
+$username = "root";
 $password = "";
-$database_name = "";
+$database_name = "perpustakaan12";
 $connection = mysqli_connect($host, $username, $password, $database_name);
 
 // === FUNCTION KHUSUS ADMIN START ===
@@ -21,27 +21,27 @@ function queryReadData($dataKategori) {
 // Menambahkan data buku 
 function tambahBuku($dataBuku) {
   global $connection;
-  
+
   $cover = upload();
   $idBuku = htmlspecialchars($dataBuku["id_buku"]);
-  $kategoriBuku = $dataBuku["kategori"];
+  $idKategori = htmlspecialchars($dataBuku["id_kategori"]); // Ambil `id_kategori` dari form
   $judulBuku = htmlspecialchars($dataBuku["judul"]);
   $pengarangBuku = htmlspecialchars($dataBuku["pengarang"]);
   $penerbitBuku = htmlspecialchars($dataBuku["penerbit"]);
-  $tahunTerbit = $dataBuku["tahun_terbit"];
-  $jumlahHalaman = $dataBuku["jumlah_halaman"];
+  $tahunTerbit = htmlspecialchars($dataBuku["tahun_terbit"]);
+  $jumlahHalaman = htmlspecialchars($dataBuku["jumlah_halaman"]);
   $deskripsiBuku = htmlspecialchars($dataBuku["buku_deskripsi"]);
-  
-  if(!$cover) {
-    return 0;
-  } 
-  
-  $queryInsertDataBuku = "INSERT INTO buku VALUES('$cover', '$idBuku', '$kategoriBuku', '$judulBuku', '$pengarangBuku', '$penerbitBuku', '$tahunTerbit', $jumlahHalaman, '$deskripsiBuku')";
-  
+
+  if (!$cover) {
+      return 0;
+  }
+
+  $queryInsertDataBuku = "INSERT INTO buku (cover, id_buku, id_kategori, judul, pengarang, penerbit, tahun_terbit, jumlah_halaman, buku_deskripsi) 
+                          VALUES ('$cover', '$idBuku', '$idKategori', '$judulBuku', '$pengarangBuku', '$penerbitBuku', '$tahunTerbit', $jumlahHalaman, '$deskripsiBuku')";
+
   mysqli_query($connection, $queryInsertDataBuku);
   return mysqli_affected_rows($connection);
-  
-}       
+}
 
 // Function upload gambar 
 function upload() {
@@ -97,12 +97,15 @@ function upload() {
 // MENAMPILKAN SESUATU SESUAI DENGAN INPUTAN USER PADA * SEARCH ENGINE *
 function search($keyword) {
   // search data buku
-  $querySearch = "SELECT * FROM buku 
+  $querySearch = "
+  SELECT buku.*, kategori_buku.nama_kategori AS kategori
+  FROM buku
+  JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
   WHERE
-  judul LIKE '%$keyword%' OR
-  kategori LIKE '%$keyword%'
-  ";
-  return queryReadData($querySearch);
+  buku.judul LIKE '%$keyword%' OR
+  kategori_buku.nama_kategori LIKE '%$keyword%'
+";
+return queryReadData($querySearch);
   
   // search data pengembalian || member
   $dataPengembalian = "SELECT * FROM pengembalian 
@@ -124,7 +127,6 @@ function searchMember ($keyword) {
      // search member terdaftar || admin
    $searchMember = "SELECT * FROM member WHERE 
    nisn LIKE '%$keyword%' OR 
-   kode_member LIKE '%$keyword%' OR
    nama LIKE '%$keyword%' OR 
    jurusan LIKE '%$keyword%'
    ";
@@ -209,37 +211,30 @@ function deleteDataPengembalian($idPengembalian) {
 // Peminjaman BUKU
 function pinjamBuku($dataBuku) {
   global $connection;
-  
+
   $idBuku = $dataBuku["id_buku"];
   $nisn = $dataBuku["nisn"];
   $idAdmin = $dataBuku["id"];
   $tglPinjam = $dataBuku["tgl_peminjaman"];
   $tglKembali = $dataBuku["tgl_pengembalian"];
-  // cek apakah user memiliki denda 
-  $cekDenda = mysqli_query($connection, "SELECT denda FROM pengembalian WHERE nisn = $nisn && denda > 0");
-  if(mysqli_num_rows($cekDenda) > 0) {
-    $item = mysqli_fetch_assoc($cekDenda);
-    $jumlahDenda = $item["denda"];
-    if($jumlahDenda > 0) {
-       echo "<script>
-       alert('Anda belum melunasi denda, silahkan lakukan pembayaran terlebih dahulu !');
-       </script>";
-       return 0;
-    }
-  }
-  // cek batas user meminjam buku berdasarkan nisn
-  $nisnResult = mysqli_query($connection, "SELECT nisn FROM peminjaman WHERE nisn = $nisn");
-  if(mysqli_fetch_assoc($nisnResult)) {
-    echo "<script>
-    alert('Anda sudah meminjam buku, Harap kembalikan dahulu buku yg anda pinjam!');
-    </script>";
-    return 0;
-  }
   
-  $queryPinjam = "INSERT INTO peminjaman VALUES(null, '$idBuku', $nisn, $idAdmin, '$tglPinjam', '$tglKembali')";
+  // Cek apakah buku sudah dipinjam dan belum dikembalikan
+  $cekBuku = mysqli_query($connection, "SELECT * FROM peminjaman WHERE id_buku = '$idBuku' AND nisn = '$nisn' AND status_peminjaman = 'belum dikembalikan'");
+  if (mysqli_num_rows($cekBuku) > 0) {
+      echo "<script>
+      alert('Anda sudah meminjam buku ini, silahkan pilih buku lain!');
+      </script>";
+      return 0;
+  }
+
+  // Tambahkan peminjaman baru
+  $queryPinjam = "INSERT INTO peminjaman (id_buku, nisn, id_admin, tgl_peminjaman, tgl_pengembalian, status_peminjaman) 
+                  VALUES ('$idBuku', '$nisn', '$idAdmin', '$tglPinjam', '$tglKembali', 'belum dikembalikan')";
   mysqli_query($connection, $queryPinjam);
   return mysqli_affected_rows($connection);
 }
+
+
 
 // Pengembalian BUKU
 function pengembalian($dataBuku) {

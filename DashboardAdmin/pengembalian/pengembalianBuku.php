@@ -1,9 +1,10 @@
 <?php 
 //Halaman pengelolaan pengembalian Buku Perustakaaan
 require "../../config/config.php";
-$dataPeminjam = queryReadData("SELECT pengembalian.id_pengembalian, pengembalian.id_buku, buku.judul, buku.kategori, pengembalian.nisn, member.nama, member.kelas, member.jurusan, admin.nama_admin, pengembalian.buku_kembali, pengembalian.keterlambatan, pengembalian.denda
+$dataPeminjam = queryReadData("SELECT pengembalian.id_pengembalian, pengembalian.id_buku, buku.judul, kategori_buku.nama_kategori AS kategori, pengembalian.nisn, member.nama, member.angkatan, member.jurusan, admin.nama_admin, pengembalian.buku_kembali, pengembalian.keterlambatan, pengembalian.denda
 FROM pengembalian
 INNER JOIN buku ON pengembalian.id_buku = buku.id_buku
+INNER JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
 INNER JOIN member ON pengembalian.nisn = member.nisn
 INNER JOIN admin ON pengembalian.id_admin = admin.id")
 ?>
@@ -41,8 +42,8 @@ INNER JOIN admin ON pengembalian.id_admin = admin.id")
         <th class="bg-primary text-light">Judul Buku</th>
         <th class="bg-primary text-light">Kategori</th>
         <th class="bg-primary text-light">Nisn</th>
-        <th class="bg-primary text-light">Nama Siswa</th>
-        <th class="bg-primary text-light">Kelas</th>
+        <th class="bg-primary text-light">Nama</th>
+        <th class="bg-primary text-light">Angkatan</th>
         <th class="bg-primary text-light">Jurusan</th>
         <th class="bg-primary text-light">Nama Admin</th>
         <th class="bg-primary text-light">Tanggal Pengembalian</th>
@@ -59,7 +60,7 @@ INNER JOIN admin ON pengembalian.id_admin = admin.id")
         <td><?= $item["kategori"]; ?></td>
         <td><?= $item["nisn"]; ?></td>
         <td><?= $item["nama"]; ?></td>
-        <td><?= $item["kelas"]; ?></td>
+        <td><?= $item["angkatan"]; ?></td>
         <td><?= $item["jurusan"]; ?></td>
         <td><?= $item["nama_admin"]; ?></td>
         <td><?= $item["buku_kembali"]; ?></td>
@@ -79,7 +80,7 @@ INNER JOIN admin ON pengembalian.id_admin = admin.id")
     
   <footer class="fixed-bottom shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Kelompok 6</span> © 2024</p>
       <p class="mt-2">versi 1.0</p>
       </div>
     </footer>

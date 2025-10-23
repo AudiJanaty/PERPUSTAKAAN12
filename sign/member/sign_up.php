@@ -42,13 +42,6 @@ if(isset($_POST["signUp"]) ) {
         NIM wajib diisi!
     </div>
   </div>
-    <label for="validationCustom01" class="form-label">Kode Member</label>
-  <div class="input-group mt-0">
-    <input type="text" class="form-control" name="kode_member" id="validationCustom01" required>
-    <div class="invalid-feedback">
-        Kode member wajib diisi!
-    </div>
-  </div>
   <label for="validationCustom02" class="form-label">Nama Lengkap</label>
   <div class="input-group mt-0">
     <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-user"></i></span>
@@ -85,14 +78,13 @@ if(isset($_POST["signUp"]) ) {
   
   <div class="col input-group mb-2">
   <label class="input-group-text" for="inputGroupSelect01">Kelas</label>
-  <select class="form-select" id="inputGroupSelect01" name="Angkatan">
+  <select class="form-select" id="inputGroupSelect01" name="angkatan">
     <option selected>Choose</option>
-    <option value="2019">2019</option>
-    <option value="2020">2020</option>
     <option value="2021">2021</option>
     <option value="2022">2022</option>
     <option value="2023">2023</option>
     <option value="2024">2024</option>
+    <option value="2024">2025</option>
     </select>
   </div>
   

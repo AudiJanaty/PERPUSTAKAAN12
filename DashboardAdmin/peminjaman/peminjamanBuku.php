@@ -1,7 +1,7 @@
 <?php
 // Halaman pengelolaan peminjaman buku perpustakaan
 require "../../config/config.php";
-$dataPeminjam = queryReadData("SELECT peminjaman.id_peminjaman, peminjaman.id_buku, buku.judul, peminjaman.nisn, member.nama, member.kelas, member.jurusan, peminjaman.id_admin,  peminjaman.tgl_peminjaman, peminjaman.tgl_pengembalian 
+$dataPeminjam = queryReadData("SELECT peminjaman.id_peminjaman, peminjaman.id_buku, buku.judul, peminjaman.nisn, member.nama, member.angkatan, member.jurusan, peminjaman.id_admin,  peminjaman.tgl_peminjaman, peminjaman.tgl_pengembalian 
 FROM peminjaman 
 INNER JOIN member ON peminjaman.nisn = member.nisn
 INNER JOIN buku ON peminjaman.id_buku = buku.id_buku");
@@ -39,9 +39,9 @@ INNER JOIN buku ON peminjaman.id_buku = buku.id_buku");
             <th class="bg-primary text-light">Id Peminjaman</th>
             <th class="bg-primary text-light">Id Buku</th>
             <th class="bg-primary text-light">Judul Buku</th>
-            <th class="bg-primary text-light">Nisn Siswa</th>
-            <th class="bg-primary text-light">Nama siswa</th>
-            <th class="bg-primary text-light">Kelas</th>
+            <th class="bg-primary text-light">NIM</th>
+            <th class="bg-primary text-light">Nama</th>
+            <th class="bg-primary text-light">Angkatan</th>
             <th class="bg-primary text-light">Jurusan</th>
             <th class="bg-primary text-light">Id Admin</th>
             <th class="bg-primary text-light">Tanggal Peminjaman</th>
@@ -55,7 +55,7 @@ INNER JOIN buku ON peminjaman.id_buku = buku.id_buku");
       <td><?= $item["judul"]; ?></td>
       <td><?= $item["nisn"]; ?></td>
       <td><?= $item["nama"]; ?></td>
-      <td><?= $item["kelas"]; ?></td>
+      <td><?= $item["angkatan"]; ?></td>
       <td><?= $item["jurusan"]; ?></td>
       <td><?= $item["id_admin"]; ?></td>
       <td><?= $item["tgl_peminjaman"]; ?></td>
@@ -69,7 +69,7 @@ INNER JOIN buku ON peminjaman.id_buku = buku.id_buku");
   
   <footer class="fixed-bottom shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
     </footer>

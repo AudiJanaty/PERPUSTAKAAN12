@@ -1,7 +1,8 @@
 <?php
 session_start();
 
-if(!isset($_SESSION["signIn"]) ) {
+if (!isset($_SESSION["signIn"]) || !isset($_SESSION["member"]["nama"])) {
+  // Jika sesi tidak ada, arahkan ke halaman sign-in member
   header("Location: ../sign/member/sign_in.php");
   exit;
 }
@@ -67,7 +68,7 @@ if(!isset($_SESSION["signIn"]) ) {
       ?>
       
       <h1 class="mt-5 fw-bold">Dashboard - <span class="fs-4 text-secondary"> <?php echo $day. " ". $dayOfMonth." ". " ". $month. " ". $year; ?> </span></h1>
-      <div class="alert alert-success" role="alert">Selamat datang member - <span class="text-capitalize fw-bold"><?php echo $_SESSION['member']['nama']; ?> </span> di Dashboard CuyPerpus</div>
+      <div class="alert alert-success" role="alert">Selamat datang member - <span class="text-capitalize fw-bold"><?php echo $_SESSION['member']['nama']; ?> </span> di Dashboard IniPerpus</div>
       
     <div class="mt-3 p-3">
       <div class="mt-2 mb-4">
@@ -102,7 +103,7 @@ if(!isset($_SESSION["signIn"]) ) {
       
   <footer class="shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
     </footer>

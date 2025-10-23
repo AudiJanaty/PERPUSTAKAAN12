@@ -8,32 +8,49 @@ if(!isset($_SESSION["signIn"]) ) {
 
 require "../../config/config.php";
 // query read semua buku
-$buku = queryReadData("SELECT * FROM buku");
+$buku = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori 
+FROM buku 
+JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori");
+
+// Pencarian buku
 //search buku
 if(isset($_POST["search"]) ) {
   $buku = search($_POST["keyword"]);
 }
 //read buku informatika
 if(isset($_POST["informatika"]) ) {
-$buku = queryReadData("SELECT * FROM buku WHERE kategori = 'informatika'");
+  $buku = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori FROM buku 
+  JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
+  WHERE kategori_buku.nama_kategori = 'informatika'");
 }
 //read buku bisnis
 if(isset($_POST["bisnis"]) ) {
-$buku = queryReadData("SELECT * FROM buku WHERE kategori = 'bisnis'");
+  $buku = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori FROM buku 
+  JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
+  WHERE kategori_buku.nama_kategori = 'bisnis'");
 }
 //read buku filsafat
 if(isset($_POST["filsafat"]) ) {
-$buku = queryReadData("SELECT * FROM buku WHERE kategori = 'filsafat'");
+  $buku = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori FROM buku 
+  JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
+  WHERE kategori_buku.nama_kategori = 'filsafat'");
+
 }
 //read buku novel
 if(isset($_POST["novel"]) ) {
-$buku = queryReadData("SELECT * FROM buku WHERE kategori = 'novel'");
+  $buku = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori FROM buku 
+  JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
+  WHERE kategori_buku.nama_kategori = 'novel'");
+
 }
 //read buku sains
 if(isset($_POST["sains"]) ) {
-$buku = queryReadData("SELECT * FROM buku WHERE kategori = 'sains'");
+  $buku = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori FROM buku 
+  JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori
+  WHERE kategori_buku.nama_kategori = 'sains'");
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -106,7 +123,7 @@ $buku = queryReadData("SELECT * FROM buku WHERE kategori = 'sains'");
      
      <footer class="shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
       </footer>

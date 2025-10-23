@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if(isset($_SESSION["signIn"]) ) {
+if(isset($_SESSION["signIn"]) && isset($_SESSION["admin"]["nama_admin"])) {
   header("Location: ../../DashboardAdmin/dashboardAdmin.php");
   exit;
 }

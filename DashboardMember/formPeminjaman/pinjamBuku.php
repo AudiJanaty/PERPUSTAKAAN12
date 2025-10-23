@@ -8,26 +8,35 @@ if(!isset($_SESSION["signIn"]) ) {
 require "../../config/config.php";
 // Tangkap id buku dari URL (GET)
 $idBuku = $_GET["id"];
-$query = queryReadData("SELECT * FROM buku WHERE id_buku = '$idBuku'");
+$query = queryReadData("SELECT buku.*, kategori_buku.nama_kategori AS kategori 
+                        FROM buku 
+                        JOIN kategori_buku ON buku.id_kategori = kategori_buku.id_kategori 
+                        WHERE buku.id_buku = '$idBuku'");
 //Menampilkan data siswa yg sedang login
 $nisnSiswa = $_SESSION["member"]["nisn"];
 $dataSiswa = queryReadData("SELECT * FROM member WHERE nisn = $nisnSiswa");
 $admin = queryReadData("SELECT * FROM admin");
 
 // Peminjaman 
-if(isset($_POST["pinjam"]) ) {
-  
-  if(pinjamBuku($_POST) > 0) {
-    echo "<script>
-    alert('Buku berhasil dipinjam');
-    </script>";
-  }else {
-    echo "<script>
-    alert('Buku gagal dipinjam!');
-    </script>";
+if (isset($_POST["pinjam"])) {
+  $result = pinjamBuku($_POST);
+
+  if ($result > 0) {
+      echo "<script>
+      alert('Buku berhasil dipinjam!');
+      window.location.href = '../buku/daftarBuku.php';
+      </script>";
+  } elseif ($result === 0) {
+      echo "<script>
+      alert('Buku sudah dipinjam atau ada masalah dalam proses peminjaman.');
+      </script>";
+  } else {
+      echo "<script>
+      alert('Terjadi kesalahan. Buku gagal dipinjam.');
+      </script>";
   }
-  
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -114,10 +123,6 @@ if(isset($_POST["pinjam"]) ) {
             <input type="number" class="form-control" placeholder="nisn" aria-label="nisn" aria-describedby="basic-addon1" value="<?= $item["nisn"]; ?>" readonly>
             </div>
           <div class="input-group mb-3">
-            <span class="input-group-text" id="basic-addon1">Kode Member</span>
-            <input type="text" class="form-control" placeholder="kode member" aria-label="kode member" aria-describedby="basic-addon1" value="<?= $item["kode_member"]; ?>" readonly>
-            </div>
-          <div class="input-group mb-3">
             <span class="input-group-text" id="basic-addon1">Nama</span>
             <input type="text" class="form-control" placeholder="nama" aria-label="nama" aria-describedby="basic-addon1" value="<?= $item["nama"]; ?>" readonly>
             </div>
@@ -126,8 +131,8 @@ if(isset($_POST["pinjam"]) ) {
             <input type="text" class="form-control" placeholder="jenis kelamin" aria-label="jenis kelamin" aria-describedby="basic-addon1" value="<?= $item["jenis_kelamin"]; ?>" readonly>
             </div>
           <div class="input-group mb-3">
-            <span class="input-group-text" id="basic-addon1">Kelas</span>
-            <input type="text" class="form-control" placeholder="kelas" aria-label="kelas" aria-describedby="basic-addon1" value="<?= $item["kelas"]; ?>" readonly>
+            <span class="input-group-text" id="basic-addon1">Angkatan</span>
+            <input type="text" class="form-control" placeholder="kelas" aria-label="kelas" aria-describedby="basic-addon1" value="<?= $item["angkatan"]; ?>" readonly>
             </div>
           <div class="input-group mb-3">
             <span class="input-group-text" id="basic-addon1">Jurusan</span>
@@ -192,7 +197,7 @@ if(isset($_POST["pinjam"]) ) {
     
     <footer class="shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
   </footer>

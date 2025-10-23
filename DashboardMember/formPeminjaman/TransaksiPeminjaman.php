@@ -7,12 +7,16 @@ if(!isset($_SESSION["signIn"]) ) {
 }
 require "../../config/config.php";
 $akunMember = $_SESSION["member"]["nisn"];
-$dataPinjam = queryReadData("SELECT peminjaman.id_peminjaman, peminjaman.id_buku, buku.judul, peminjaman.nisn, member.nama, admin.nama_admin, peminjaman.tgl_peminjaman, peminjaman.tgl_pengembalian
-FROM peminjaman
-INNER JOIN buku ON peminjaman.id_buku = buku.id_buku
-INNER JOIN member ON peminjaman.nisn = member.nisn
-INNER JOIN admin ON peminjaman.id_admin = admin.id
-WHERE peminjaman.nisn = $akunMember");
+$dataPinjam = queryReadData("
+  SELECT peminjaman.id_peminjaman, peminjaman.id_buku, buku.judul, 
+         peminjaman.nisn, member.nama, admin.nama_admin, 
+         peminjaman.tgl_peminjaman, peminjaman.tgl_pengembalian
+  FROM peminjaman
+  INNER JOIN buku ON peminjaman.id_buku = buku.id_buku
+  INNER JOIN member ON peminjaman.nisn = member.nisn
+  INNER JOIN admin ON peminjaman.id_admin = admin.id
+  WHERE peminjaman.nisn = $akunMember
+");
 ?>
 
 <!DOCTYPE html>
@@ -53,29 +57,30 @@ WHERE peminjaman.nisn = $akunMember");
         <th class="bg-primary text-light">Aksi</th>
       </tr>
       </thead>
-      
-      <tr>
-      <?php foreach ($dataPinjam as $item) : ?>
-        <td><?= $item["id_peminjaman"]; ?></td>
-        <td><?= $item["id_buku"]; ?></td>
-        <td><?= $item["judul"]; ?></td>
-        <td><?= $item["nisn"]; ?></td>
-        <td><?= $item["nama"]; ?></td>
-        <td><?= $item["nama_admin"]; ?></td>
-        <td><?= $item["tgl_peminjaman"]; ?></td>
-        <td><?= $item["tgl_pengembalian"]; ?></td>
-        <td>
-          <a class="btn btn-success" href="pengembalianBuku.php?id=<?= $item["id_peminjaman"]; ?>"> Kembalikan</a>
-        </td>
-      <?php endforeach; ?>
-      </tr>
+      <tbody>
+        <?php foreach ($dataPinjam as $item): ?>
+        <tr>
+          <td><?= htmlentities($item["id_peminjaman"]); ?></td>
+          <td><?= htmlentities($item["id_buku"]); ?></td>
+          <td><?= htmlentities($item["judul"]); ?></td>
+          <td><?= htmlentities($item["nisn"]); ?></td>
+          <td><?= htmlentities($item["nama"]); ?></td>
+          <td><?= htmlentities($item["nama_admin"]); ?></td>
+          <td><?= htmlentities($item["tgl_peminjaman"]); ?></td>
+          <td><?= htmlentities($item["tgl_pengembalian"]); ?></td>
+          <td>
+            <a class="btn btn-success" href="pengembalianBuku.php?id=<?= htmlentities($item["id_peminjaman"]); ?>">Kembalikan</a>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
     </table>
     </div>
   </div>
   
   <footer class="fixed-bottom shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
   </footer>

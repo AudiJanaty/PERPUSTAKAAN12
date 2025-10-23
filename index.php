@@ -50,8 +50,11 @@
           <div class="d-flex">
             <h2 class="text-primary">About</h2>
           </div>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia eveniet saepe architecto vero fugiat distinctio ipsam error porro, totam est ab molestiae optio. 
-            Veniam quam facere blanditiis dignissimos temporibus eveniet!</p>
+          <p>Hidup bukan tentang seberapa cepat kita sampai di tujuan, tetapi tentang bagaimana kita terus melangkah meski jalannya terasa berat. 
+            Setiap kegagalan adalah pelajaran, setiap rintangan adalah kesempatan untuk tumbuh lebih kuat. 
+            Jangan biarkan keraguan menghentikan langkahmu, 
+            karena bahkan langkah kecil yang diambil dengan keyakinan bisa mengantarkanmu menuju hal besar. 
+            Percayalah, selama kamu masih berani mencoba, harapan itu selalu hidup. </p>
       </div>
       <div class="d-flex justify-content-center">
         <h3 class="text-secondary">Dikembangkan Oleh :</h3>
@@ -59,9 +62,11 @@
 
     <div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
       <div class="card border-info mb-3" style="max-width: 18rem;">
-        <div class="card-header">test</div>
+        <div class="card-header"> Mahasiswa </div>
         <div class="card-body">
-          <h5 class="card-title">Kelompok 6 Basdat</h5>
+          <h5 class="card-title">
+            <p> Deri Saputra </p>
+          </h5>
         </div>
       </div>
     </div>
@@ -85,7 +90,7 @@
           <a href="" class="fs-3"><i class="fa-brands fa-instagram"></i></a>
         </div>
         <div class="d-flex justify-content-center align-items-center mt-3">
-          <p class="text-light">Made in  <a href="" class="text-decoration-none">kelompok 6</a>  2024</p>
+          <p class="text-light">Made in  <a href="" class="text-decoration-none"> Sistem Informasi </a>  2025</p>
         </div>
       </div>
     </footer>

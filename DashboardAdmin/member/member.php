@@ -49,11 +49,10 @@ if(isset($_POST["search"]) ) {
         <table class="table table-striped table-hover">
         <thead class="text-center">
           <tr>
-            <th class="bg-primary text-light">Nisn</th>
-            <th class="bg-primary text-light">Kode</th>
+            <th class="bg-primary text-light">NIM</th>
             <th class="bg-primary text-light">Nama</th>
             <th class="bg-primary text-light">Jenis Kelamin</th>
-            <th class="bg-primary text-light">Kelas</th>
+            <th class="bg-primary text-light">Angkatan</th>
             <th class="bg-primary text-light">Jurusan</th>
             <th class="bg-primary text-light">No Telepon</th>
             <th class="bg-primary text-light">Pendaftaran</th>
@@ -63,16 +62,15 @@ if(isset($_POST["search"]) ) {
       <?php foreach($member as $item) : ?>
       <tr>
         <td><?=$item["nisn"];?></td>
-        <td><?=$item["kode_member"];?></td>
         <td><?=$item["nama"];?></td>
         <td><?=$item["jenis_kelamin"];?></td>
-        <td><?=$item["kelas"];?></td>
+        <td><?=$item["angkatan"];?></td>
         <td><?=$item["jurusan"];?></td>
         <td><?=$item["no_tlp"];?></td>
         <td><?=$item["tgl_pendaftaran"];?></td>
         <td>
           <div class="action">
-             <a href="deleteMember.php?id=<?= $item["nisn"]; ?>" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus data member ?');"><i class="fa-solid fa-trash"></i></a>
+             <a href="deleteMember.php?id=<?= $item["nisn"]; ?>" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus data member ?');">Delete</a>
            </div>
         </td>
        </tr>
@@ -83,7 +81,7 @@ if(isset($_POST["search"]) ) {
   
     <footer class="fixed-bottom shadow-lg bg-subtle p-3">
       <div class="container-fluid d-flex justify-content-between">
-      <p class="mt-2">Created by <span class="text-primary"> Mangandaralam Sakti</span> © 2023</p>
+      <p class="mt-2">Created by <span class="text-primary"> Deri Saputra</span> © 2025</p>
       <p class="mt-2">versi 1.0</p>
       </div>
     </footer>
